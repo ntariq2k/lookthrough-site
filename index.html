@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Look-Through Capital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,640;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --ground:#F5F6F3; --surface:#FFFFFF; --surface-2:#ECEEE9;
+    --ink:#14181B; --ink-soft:#4B545B; --ink-faint:#79828A;
+    --hair:#DEE1DA; --hair-strong:#C8CCC3;
+    --acc:#294A7C; --acc-tint:#E7ECF4; --acc-edge:#B9C6DD;
+    --rev:#1B6E4B; --rev-tint:#E1EFE7; --rev-edge:#AFD4BF;
+    --bad:#A5342A; --bad-tint:#F6E4E1; --bad-edge:#E4B6AE;
+    --warn:#9C5A1C;
+    --shadow:0 1px 2px rgba(20,24,28,.05), 0 10px 30px rgba(20,24,28,.06);
+    --hero-1:#16233F; --hero-2:#20355C; --hero-ink:#EAF0FA; --hero-soft:#A9BAD6; --hero-hair:#33456A;
+  }
+  :root:not([data-theme="light"]){ @media (prefers-color-scheme: dark){
+    --ground:#0F1214; --surface:#161A1D; --surface-2:#1D2327;
+    --ink:#E9ECE7; --ink-soft:#A0A9B0; --ink-faint:#727B82;
+    --hair:#272E33; --hair-strong:#333B42;
+    --acc:#8AA8DA; --acc-tint:#182335; --acc-edge:#2E425F;
+    --rev:#5CB98B; --rev-tint:#12271D; --rev-edge:#245840;
+    --bad:#E58B7F; --bad-tint:#2C1714; --bad-edge:#582b24;
+    --warn:#D89B5C;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0F1214; --surface:#161A1D; --surface-2:#1D2327;
+    --ink:#E9ECE7; --ink-soft:#A0A9B0; --ink-faint:#727B82;
+    --hair:#272E33; --hair-strong:#333B42;
+    --acc:#8AA8DA; --acc-tint:#182335; --acc-edge:#2E425F;
+    --rev:#5CB98B; --rev-tint:#12271D; --rev-edge:#245840;
+    --bad:#E58B7F; --bad-tint:#2C1714; --bad-edge:#582b24;
+    --warn:#D89B5C;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .word{display:flex;align-items:center;gap:11px}
+  .word .mk{width:26px;height:26px;flex:none;color:var(--acc)}
+  .word b{font-family:"Fraunces",Georgia,serif;font-weight:620;font-size:19px;letter-spacing:-.01em}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none}
+  .nav-links a:hover{color:var(--acc)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600;border-radius:9px;padding:10px 17px;cursor:pointer;text-decoration:none;border:1px solid var(--acc);background:var(--acc);color:#fff;white-space:nowrap}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:var(--acc)}
+  .btn.ghost:hover{background:var(--acc-tint);filter:none}
+  .btn.lg{padding:13px 22px;font-size:15px}
+  @media (max-width:720px){ .nav-links a{display:none} }
+
+  /* hero */
+  .hero{background:linear-gradient(150deg,var(--hero-1),var(--hero-2));color:var(--hero-ink);border-bottom:1px solid var(--hero-hair)}
+  .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(48px,7vw,92px) 0}
+  .hero .eyebrow{color:var(--hero-soft)}
+  .hero h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(34px,5.6vw,58px);line-height:1.02;letter-spacing:-.02em;margin:16px 0 20px;text-wrap:balance}
+  .hero h1 em{font-style:italic;font-weight:500;color:#cdd9ef}
+  .hero p.lede{font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--hero-soft);max-width:52ch;margin:0 0 30px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .btn.ghost{color:#dfe8f7;border-color:#4c608a;background:transparent}
+  .hero .btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+  /* hero verification card */
+  .vcard{background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;border:1px solid var(--hair)}
+  .vcard .vhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--hair);background:var(--surface-2)}
+  .vcard .vhead .t{font-weight:700;font-size:13.5px}
+  .vcard .vhead .tag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);border:1px solid var(--hair-strong);border-radius:20px;padding:3px 8px}
+  .vrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--hair);font-size:13px}
+  .vrow .k{color:var(--ink-soft)}
+  .vrow .n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right}
+  .vrow .flag{color:var(--bad);font-weight:600}
+  .vrow .ok{color:var(--rev);font-weight:600}
+  .vfoot{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:var(--bad-tint)}
+  .vfoot .s{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--bad);font-weight:600}
+  .vfoot .lab{font-size:11px;color:var(--ink-faint)}
+
+  /* credibility */
+  .cred{border-bottom:1px solid var(--hair)}
+  .cred-in{display:flex;align-items:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap;padding:22px 0}
+  .cred .lead{font-size:13.5px;color:var(--ink-soft);max-width:22ch}
+  .cred .lead b{color:var(--ink)}
+  .cred .names{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  .cred .names span{font-family:"Fraunces",serif;font-weight:560;font-size:clamp(15px,1.9vw,19px);color:var(--ink)}
+  .cred .names .dot{color:var(--hair-strong)}
+
+  /* sections */
+  section.band{padding:clamp(52px,7vw,88px) 0}
+  .sec-eyebrow{margin-bottom:14px}
+  h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.06;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+  .lead-p{font-size:clamp(16px,1.9vw,18px);color:var(--ink-soft);max-width:62ch;line-height:1.6;margin:0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}
+  @media (max-width:820px){ .hero-in,.split{grid-template-columns:1fr} .hero-in{gap:36px} }
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  .step{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .step .n{font-family:"Fraunces",serif;font-weight:600;color:var(--acc);font-size:14px;margin-bottom:9px}
+  .step h3{font-size:16px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  @media (max-width:640px){ .steps{grid-template-columns:1fr} }
+
+  /* checks list */
+  .checks{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .check{display:flex;gap:14px;align-items:flex-start}
+  .check .ic{width:26px;height:26px;flex:none;border-radius:7px;background:var(--acc-tint);color:var(--acc);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;border:1px solid var(--acc-edge)}
+  .check b{font-weight:600}
+  .check span{color:var(--ink-soft)}
+
+  /* audience cards */
+  .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .aud .a{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .aud .a h3{font-size:15.5px;margin:0 0 6px;font-weight:700}
+  .aud .a p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  @media (max-width:640px){ .aud{grid-template-columns:1fr} }
+
+  /* trust */
+  .trust{background:var(--surface-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .trust .split{align-items:start}
+  .trust ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .trust li{display:flex;gap:12px;font-size:15px;color:var(--ink-soft);line-height:1.5}
+  .trust li b{color:var(--ink);font-weight:600}
+  .trust li .ck{color:var(--rev);flex:none;font-weight:700}
+
+  /* CTA */
+  .cta{background:linear-gradient(150deg,var(--hero-1),var(--hero-2));color:var(--hero-ink);border-radius:20px;padding:clamp(34px,5vw,56px);text-align:center;margin:clamp(40px,6vw,72px) 0}
+  .cta h2{color:#fff}
+  .cta p{color:var(--hero-soft);max-width:52ch;margin:0 auto 26px;font-size:17px}
+  .cta .btn{background:#fff;color:var(--hero-1);border-color:#fff}
+  .cta .btn:hover{filter:brightness(.96)}
+
+  /* footer */
+  footer{border-top:1px solid var(--hair);padding:40px 0 56px}
+  .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot .word b{font-size:17px}
+  .foot .tagline{font-size:13px;color:var(--ink-faint);margin-top:8px}
+  .foot .contact{font-size:14px;color:var(--ink-soft);text-align:right}
+  .foot .contact a{color:var(--acc);text-decoration:none}
+  .disc{margin-top:26px;padding-top:18px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--ink-faint);line-height:1.55;max-width:90ch}
+
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(12px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="word">
+      <svg class="mk" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5l2 2 3.2-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Look-Through Capital</b>
+    </div>
+    <div class="nav-links">
+      <a href="#problem">The problem</a>
+      <a href="#product">Shadow Book</a>
+      <a href="#who">Who it's for</a>
+      <a href="https://ntariq2k.github.io/lookthrough-capital/" target="_blank" rel="noopener">Live demo</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn" href="#contact">Request a call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="reveal">
+      <div class="eyebrow">Independent fund verification for LPs</div>
+      <h1>Verify what your <em>GPs report.</em></h1>
+      <p class="lede">Every quarter you receive a statement and take the fees, the carry, and the returns on trust. Look-Through Capital rebuilds those numbers independently — from first principles — and shows you exactly where they don't tie.</p>
+      <div class="hero-cta">
+        <a class="btn lg" href="https://ntariq2k.github.io/lookthrough-capital/" target="_blank" rel="noopener">See the live demo</a>
+        <a class="btn ghost lg" href="#contact">Request a 15-minute call</a>
+      </div>
+    </div>
+    <div class="reveal" style="animation-delay:.12s">
+      <div class="vcard" role="img" aria-label="Example verification: reported versus recomputed figures with flagged discrepancies">
+        <div class="vhead"><span class="t">Ardent Growth Fund II — Q4 2023</span><span class="tag">Illustrative</span></div>
+        <div class="vrow"><span class="k">Net IRR</span><span class="n">GP 12.82%</span><span class="n flag">Verified 11.92%</span></div>
+        <div class="vrow"><span class="k">Management fee</span><span class="n">GP $400,000</span><span class="n flag">Per LPA $350,000</span></div>
+        <div class="vrow"><span class="k">Capital account (Q1&nbsp;’23)</span><span class="n">Reported</span><span class="n flag">Off by $18,000</span></div>
+        <div class="vrow" style="border-bottom:none"><span class="k">Distributions (DPI)</span><span class="n">GP 0.12x</span><span class="n ok">Ties ✓</span></div>
+        <div class="vfoot"><span class="s">3 exceptions · $68,000 at issue</span><span class="lab">recomputed independently</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="cred">
+  <div class="wrap cred-in">
+    <div class="lead"><b>Built from 18 years inside institutional capital.</b></div>
+    <div class="names">
+      <span>J.P. Morgan</span><span class="dot">·</span>
+      <span>Goldman Sachs</span><span class="dot">·</span>
+      <span>SEI</span><span class="dot">·</span>
+      <span>Dragoneer&nbsp;<span class="mono" style="font-size:.7em;color:var(--ink-faint)">$25B AUM</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="problem">
+  <div class="wrap">
+    <div class="sec-eyebrow eyebrow">The problem</div>
+    <h2>Every quarter, you take it on trust.</h2>
+    <p class="lead-p">Limited partners receive capital-account statements, fee calculations, and performance figures from their general partners — and, for the most part, accept them as given. Independent verification exists, but historically only the largest institutions could justify it. Meanwhile fee and reporting errors are common, quiet, and rarely in the LP's favor. The statement ties to itself; that doesn't mean it's right.</p>
+  </div>
+</section>
+
+<section class="band" id="product" style="background:var(--surface-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="sec-eyebrow eyebrow">The product · Shadow Book</div>
+    <h2>Load the statement. See what doesn't tie.</h2>
+    <p class="lead-p" style="margin-bottom:30px">Shadow Book is our verification engine. You load what the GP already sent you — no cooperation from the GP required — and it independently reconstructs the numbers and flags every discrepancy, in dollars.</p>
+
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Load</h3><p>Enter the capital-account statement and cash flows exactly as your GP reported them.</p></div>
+      <div class="step"><div class="n">02</div><h3>Re-compute</h3><p>The engine rebuilds the fee, the roll-forward, and the returns from first principles.</p></div>
+      <div class="step"><div class="n">03</div><h3>Flag</h3><p>You get a clean shadow statement and an exceptions report — every gap, quantified.</p></div>
+    </div>
+
+    <div style="height:34px"></div>
+    <div class="split">
+      <div>
+        <h2 style="font-size:clamp(21px,2.6vw,28px)">What it checks</h2>
+        <div class="checks">
+          <div class="check"><div class="ic">$</div><div><b>Management fee</b> <span>— recomputed against your LPA terms, not the GP's math.</span></div></div>
+          <div class="check"><div class="ic">Σ</div><div><b>Capital-account roll-forward</b> <span>— does every quarter actually tie, and carry forward?</span></div></div>
+          <div class="check"><div class="ic">%</div><div><b>Returns</b> <span>— IRR, TVPI, DPI and MOIC rebuilt from your dated cash flows.</span></div></div>
+          <div class="check"><div class="ic">⚑</div><div><b>Exceptions, in dollars</b> <span>— prioritized, with the amount at issue on each.</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="vcard">
+          <div class="vhead"><span class="t">Exceptions report</span><span class="tag">Illustrative</span></div>
+          <div class="vrow" style="grid-template-columns:auto 1fr auto"><span class="mono flag" style="font-size:10px">HIGH</span><span class="k">Management fee overcharged vs. LPA</span><span class="n flag">$50,000</span></div>
+          <div class="vrow" style="grid-template-columns:auto 1fr auto"><span class="mono flag" style="font-size:10px">HIGH</span><span class="k">Capital account doesn't tie — Q1&nbsp;’23</span><span class="n flag">$18,000</span></div>
+          <div class="vrow" style="grid-template-columns:auto 1fr auto;border-bottom:none"><span class="mono flag" style="font-size:10px">HIGH</span><span class="k">Net IRR overstated vs. cash flows</span><span class="n flag">90 bps</span></div>
+          <div class="vfoot"><span class="s">$68,000 at issue</span><span class="lab">across 8 quarters</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="who">
+  <div class="wrap">
+    <div class="sec-eyebrow eyebrow">Who it's for</div>
+    <h2>Built for family offices — not $50k enterprise seats.</h2>
+    <p class="lead-p">The institutions that could always afford independent oversight already have it. Look-Through Capital is for everyone the incumbents priced out.</p>
+    <div class="aud">
+      <div class="a"><h3>Family offices</h3><p>Single- and multi-family offices allocating to private funds who take GP reporting largely on trust.</p></div>
+      <div class="a"><h3>RIAs &amp; advisors</h3><p>Advisors with clients in private markets who need independent numbers they can stand behind.</p></div>
+      <div class="a"><h3>Funds-of-funds</h3><p>Allocators reconciling many GP relationships who need the exceptions surfaced, not buried.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band trust">
+  <div class="wrap split">
+    <div>
+      <div class="sec-eyebrow eyebrow">How we handle your data</div>
+      <h2 style="font-size:clamp(24px,3.2vw,34px)">Independent by design.</h2>
+      <p class="lead-p">Verification only means something when it's genuinely at arm's length — from your GPs, your administrators, and their systems.</p>
+    </div>
+    <ul>
+      <li><span class="ck">✓</span><span><b>We work from the statements you already hold.</b> No access to your GPs, custodians, or accounts is required.</span></li>
+      <li><span class="ck">✓</span><span><b>Independent of the parties we check.</b> We have no relationship with your GPs or fund administrators.</span></li>
+      <li><span class="ck">✓</span><span><b>Your data stays yours.</b> The engine is developed and tested on synthetic fund data — never live investor information.</span></li>
+      <li><span class="ck">✓</span><span><b>Oversight, not accusation.</b> Most discrepancies are honest errors. We give you the facts to raise them.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>See it run on one of your own funds.</h2>
+      <p>Try the live demo now — or book a 15-minute call and we'll verify one real fund statement with you. No pitch deck, no obligation.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn lg" href="mailto:hello@lookthroughcapital.com?subject=Look-Through%20Capital%20—%20a%20quick%20call">Request a 15-minute call</a>
+        <a class="btn ghost lg" href="https://ntariq2k.github.io/lookthrough-capital/" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.55)">Open the live demo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot">
+        <div class="word">
+          <svg class="mk" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:22px;height:22px;color:var(--acc)"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5l2 2 3.2-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Look-Through Capital</b>
+        </div>
+        <div class="tagline">Independent fund verification for LPs.</div>
+      </div>
+      <div class="contact">
+        <a href="mailto:hello@lookthroughcapital.com">hello@lookthroughcapital.com</a><br>
+        New York, NY
+      </div>
+    </div>
+    <div class="disc">
+      Look-Through Capital provides independent verification and oversight tooling for limited partners. It is not an auditor, fund administrator, or investment adviser, and does not provide investment, legal, accounting, or tax advice. Figures shown on this page are illustrative and do not represent any actual fund or client. Firm background refers to the founder's prior professional experience and does not imply any endorsement by, or affiliation with, the firms named.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

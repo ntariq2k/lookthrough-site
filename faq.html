@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FAQ — Look-Through Capital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,640;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#F5F6F3; --surface:#FFFFFF; --surface-2:#ECEEE9;
+    --ink:#14181B; --ink-soft:#4B545B; --ink-faint:#79828A;
+    --hair:#DEE1DA; --hair-strong:#C8CCC3;
+    --acc:#294A7C; --acc-tint:#E7ECF4; --acc-edge:#B9C6DD;
+    --rev:#1B6E4B; --shadow:0 1px 2px rgba(20,24,28,.05), 0 10px 30px rgba(20,24,28,.06);
+    --hero-1:#16233F; --hero-2:#20355C; --hero-ink:#EAF0FA; --hero-soft:#A9BAD6; --hero-hair:#33456A;
+  }
+  :root:not([data-theme="light"]){ @media (prefers-color-scheme: dark){
+    --ground:#0F1214; --surface:#161A1D; --surface-2:#1D2327;
+    --ink:#E9ECE7; --ink-soft:#A0A9B0; --ink-faint:#727B82;
+    --hair:#272E33; --hair-strong:#333B42;
+    --acc:#8AA8DA; --acc-tint:#182335; --acc-edge:#2E425F;
+    --rev:#5CB98B; --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0F1214; --surface:#161A1D; --surface-2:#1D2327;
+    --ink:#E9ECE7; --ink-soft:#A0A9B0; --ink-faint:#727B82;
+    --hair:#272E33; --hair-strong:#333B42;
+    --acc:#8AA8DA; --acc-tint:#182335; --acc-edge:#2E425F;
+    --rev:#5CB98B; --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 34px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+  .nav-in{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px);display:flex;align-items:center;justify-content:space-between;height:64px}
+  .word{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .word .mk{width:26px;height:26px;flex:none;color:var(--acc)}
+  .word b{font-family:"Fraunces",Georgia,serif;font-weight:620;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none}
+  .nav-links a:hover,.nav-links a[aria-current]{color:var(--acc)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-radius:9px;padding:10px 17px;cursor:pointer;text-decoration:none;border:1px solid var(--acc);background:var(--acc);color:#fff;white-space:nowrap}
+  .btn:hover{filter:brightness(1.07)}
+  @media (max-width:720px){ .nav-links a:not(.btn){display:none} }
+
+  header.page{padding:clamp(44px,6vw,76px) 0 clamp(24px,3vw,36px)}
+  header.page h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,48px);line-height:1.03;letter-spacing:-.02em;margin:14px 0 16px;text-wrap:balance}
+  header.page p{font-size:clamp(16px,1.9vw,18px);color:var(--ink-soft);max-width:60ch;margin:0}
+
+  .group{padding-bottom:14px}
+  .group h2{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:34px 0 12px;font-weight:600}
+  details{border:1px solid var(--hair);border-radius:12px;background:var(--surface);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+  details[open]{border-color:var(--acc-edge)}
+  summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:16px;color:var(--ink)}
+  summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
+  summary .plus{flex:none;width:22px;height:22px;position:relative;color:var(--acc);transition:transform .25s ease}
+  summary .plus::before,summary .plus::after{content:"";position:absolute;background:currentColor;border-radius:2px}
+  summary .plus::before{left:4px;right:4px;top:10px;height:2px}
+  summary .plus::after{top:4px;bottom:4px;left:10px;width:2px}
+  details[open] summary .plus{transform:rotate(45deg)}
+  .ans{padding:0 20px 18px;color:var(--ink-soft);font-size:15px;line-height:1.6}
+  .ans b{color:var(--ink);font-weight:600}
+
+  .cta{background:linear-gradient(150deg,var(--hero-1),var(--hero-2));color:var(--hero-ink);border-radius:20px;padding:clamp(30px,5vw,48px);text-align:center;margin:clamp(40px,6vw,64px) 0}
+  .cta h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(22px,3.2vw,32px);margin:0 0 12px;color:#fff;letter-spacing:-.01em}
+  .cta p{color:var(--hero-soft);max-width:48ch;margin:0 auto 22px;font-size:16px}
+  .cta .btn{background:#fff;color:var(--hero-1);border-color:#fff}
+  .cta .btn:hover{filter:brightness(.96)}
+
+  footer{border-top:1px solid var(--hair);padding:36px 0 52px}
+  .foot-in{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+  .tagline{font-size:13px;color:var(--ink-faint);margin-top:8px}
+  .contact{font-size:14px;color:var(--ink-soft);text-align:right}
+  .contact a{color:var(--acc);text-decoration:none}
+  .disc{max-width:1120px;margin:22px auto 0;padding:16px clamp(18px,4vw,40px) 0;border-top:1px solid var(--hair);font-size:11.5px;color:var(--ink-faint);line-height:1.55}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="word" href="index.html">
+      <svg class="mk" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5l2 2 3.2-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Look-Through Capital</b>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#problem">The problem</a>
+      <a href="index.html#product">Shadow Book</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+      <a class="btn" href="index.html#contact">Request a call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <div class="eyebrow">Questions &amp; answers</div>
+    <h1>Frequently asked questions</h1>
+    <p>Straight answers to what limited partners ask us first — about independence, your data, and how verification actually works.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="group">
+    <h2>The basics</h2>
+
+    <details open>
+      <summary>Why pay you instead of building this ourselves?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">The code was never the hard part. Knowing what <b>&ldquo;correct&rdquo;</b> looks like — fee bases, step-downs, waterfall hurdles, ILPA reporting norms — is the expertise, and it takes years inside fund operations to get right. Building it in-house means specifying, building, and maintaining a tool you&rsquo;d still need that judgment to interpret. We&rsquo;ve already built it, we keep it current, and it costs less than the engineering time to scope it once.</div>
+    </details>
+
+    <details>
+      <summary>Who is behind Look-Through Capital?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">The firm was founded by an operator with <b>18 years inside institutional fund operations</b> — J.P. Morgan&rsquo;s private-equity fund services, Goldman Sachs, SEI, and Dragoneer ($25B AUM). Look-Through exists to bring the independent, LP-side verification that large institutions have always had within reach of family offices.</div>
+    </details>
+
+    <details>
+      <summary>What exactly does it check?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">Three things, rebuilt from first principles: your <b>management fee</b> against the LPA terms, your <b>capital-account roll-forward</b> (does every quarter tie and carry forward?), and your <b>returns</b> — IRR, TVPI, DPI, and MOIC — recomputed from your dated cash flows. Anything that doesn&rsquo;t match what the GP reported is flagged, in dollars.</div>
+    </details>
+
+    <details>
+      <summary>Aren&rsquo;t you just accusing our GPs of something?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">No. This is <b>oversight, not accusation.</b> Most discrepancies are honest errors, and everything stays private to you. Verification simply means you can raise a question calmly &mdash; or let it go &mdash; from a position of knowledge rather than trust alone.</div>
+    </details>
+  </section>
+
+  <section class="group">
+    <h2>Your data &amp; independence</h2>
+
+    <details>
+      <summary>What data do you need, and where does it go?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">Only the statements you <b>already hold</b> — capital-account statements and cash-flow notices your GPs already send you. We never need access to your GPs, custodians, banks, or portfolio systems. Your data is used only to produce your report, is never used to develop the product, and is never shared with any third party.</div>
+    </details>
+
+    <details>
+      <summary>Could sharing statements with you breach our LPA or side letters?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">Many fund documents permit sharing with an advisor or agent &mdash; but you don&rsquo;t have to. We offer a <b>mode where your data never leaves your systems:</b> you run the tool and we consult only on the findings. We&rsquo;ll always work within your documents.</div>
+    </details>
+
+    <details>
+      <summary>How do we know you&rsquo;re truly independent?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">We have <b>no relationship with your GPs or fund administrators</b> and receive no compensation from them. Verification only means something at arm&rsquo;s length &mdash; that independence is the entire point of the firm. A mutual NDA and a data-processing agreement are available before any information changes hands.</div>
+    </details>
+
+    <details>
+      <summary>Does your development team see our data?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">No. All engineering and QA is performed on <b>synthetic fund data</b> &mdash; live investor information is never used to build or test the product. Your data is retained only for the duration of the engagement, deleted on request, and fully portable: your reports are yours to keep.</div>
+    </details>
+  </section>
+
+  <section class="group">
+    <h2>How it works &amp; pricing</h2>
+
+    <details>
+      <summary>Doesn&rsquo;t our administrator or auditor already do this?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">Your <b>administrator works for the GP</b>, not for you. The annual audit opines on the fund as a whole &mdash; not on your specific capital account or the fees charged to you. Neither is an independent, LP-side check. That&rsquo;s the gap Look-Through fills.</div>
+    </details>
+
+    <details>
+      <summary>Our statements are inconsistent PDFs — is this a lot of work for us?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">No. We handle onboarding and the <b>historical load for you</b> &mdash; you don&rsquo;t transcribe anything for the first restatement. You receive a clean shadow statement and an exceptions report.</div>
+    </details>
+
+    <details>
+      <summary>How is this different from Chronograph, Canoe, or Addepar?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">Those are <b>portfolio-aggregation tools</b> priced for large institutions &mdash; they tell you what you hold. Look-Through is <b>verification-first</b> &mdash; it tells you whether the GP&rsquo;s math is right &mdash; and it&rsquo;s priced for a family office. The two are complementary; you can run us alongside them.</div>
+    </details>
+
+    <details>
+      <summary>What does it cost?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">A flat subscription scaled to how many fund relationships you hold, with an optional one-time historical restatement to start. It&rsquo;s a fraction of an enterprise seat &mdash; and typically a fraction of a single fee discrepancy it surfaces.</div>
+    </details>
+
+    <details>
+      <summary>Is this investment advice?<span class="plus" aria-hidden="true"></span></summary>
+      <div class="ans">No. Look-Through Capital provides independent verification and oversight tooling. <b>It is not an auditor, fund administrator, or investment adviser</b>, and does not provide investment, legal, accounting, or tax advice.</div>
+    </details>
+  </section>
+
+  <div class="cta">
+    <h2>Still have a question?</h2>
+    <p>The fastest way to see whether this is useful is to watch it run on one of your own funds.</p>
+    <a class="btn" href="index.html#contact">Request a 15-minute call</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <a class="word" href="index.html">
+        <svg class="mk" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:22px;height:22px"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5l2 2 3.2-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Look-Through Capital</b>
+      </a>
+      <div class="tagline">Independent fund verification for LPs.</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:hello@lookthroughcapital.com">hello@lookthroughcapital.com</a><br>
+      New York, NY
+    </div>
+  </div>
+  <div class="disc">
+    Look-Through Capital provides independent verification and oversight tooling for limited partners. It is not an auditor, fund administrator, or investment adviser, and does not provide investment, legal, accounting, or tax advice. Figures referenced are illustrative and do not represent any actual fund or client. Firm background refers to the founder&rsquo;s prior professional experience and does not imply any endorsement by, or affiliation with, the firms named.
+  </div>
+</footer>
+
+</body>
+</html>
