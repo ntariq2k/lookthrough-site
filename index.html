@@ -75,6 +75,9 @@
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
   .hero .btn.ghost{color:#dfe8f7;border-color:#4c608a;background:transparent}
   .hero .btn.ghost:hover{background:rgba(255,255,255,.06)}
+  .pillrow{display:flex;gap:10px;margin-bottom:6px}
+  .seg{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:20px;border:1px solid var(--hero-hair);color:var(--hero-soft);text-decoration:none}
+  .seg.on{background:rgba(255,255,255,.1);color:#fff;border-color:#4c608a}
 
   /* hero verification card */
   .vcard{background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;border:1px solid var(--hair)}
@@ -183,6 +186,10 @@
 <header class="hero">
   <div class="wrap hero-in">
     <div class="reveal">
+      <div class="pillrow">
+        <span class="seg on">For LPs</span>
+        <a class="seg" href="gp.html">For GPs</a>
+      </div>
       <div class="eyebrow">Independent fund verification for LPs</div>
       <h1>Verify what your <em>GPs report.</em></h1>
       <p class="lede">Every quarter you receive a statement and take the fees, the carry, and the returns on trust. Look-Through Capital rebuilds those numbers independently — from first principles — and shows you exactly where they don't tie.</p>
@@ -310,7 +317,7 @@
           <svg class="mk" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:22px;height:22px;color:var(--acc)"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 10.5l2 2 3.2-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <b>Look-Through Capital</b>
         </div>
-        <div class="tagline">Independent fund verification for LPs.</div>
+        <div class="tagline">Independent fund verification for LPs · <a href="gp.html" style="color:var(--acc);text-decoration:none">pre-send QC for GPs →</a></div>
       </div>
       <div class="contact">
         <a href="mailto:hello@lookthroughcapital.com">hello@lookthroughcapital.com</a><br>
@@ -318,7 +325,7 @@
       </div>
     </div>
     <div class="disc">
-      Look-Through Capital provides independent verification and oversight tooling for limited partners. It is not an auditor, fund administrator, or investment adviser, and does not provide investment, legal, accounting, or tax advice. Figures shown on this page are illustrative and do not represent any actual fund or client. Firm background refers to the founder's prior professional experience and does not imply any endorsement by, or affiliation with, the firms named.
+      Look-Through Capital provides independent verification and oversight tooling for limited partners. It is not an auditor, fund administrator, or investment adviser, and does not provide investment, legal, accounting, or tax advice. Look-Through Capital also offers pre-send QC to general partners; it does not act for an LP and a GP on the same fund without the written, informed consent of both parties, and work product is walled between engagements. Figures shown on this page are illustrative and do not represent any actual fund or client. Firm background refers to the founder's prior professional experience and does not imply any endorsement by, or affiliation with, the firms named.
     </div>
   </div>
 </footer>
